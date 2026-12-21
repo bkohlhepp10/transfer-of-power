@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer of Power</title>
+<meta name="description" content="Who wins when players can switch schools every year? Women's college basketball in the NIL and transfer portal era, 2017–2026.">
+<meta name="author" content="Bennett Kohlhepp">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transfer of Power">
+<meta property="og:description" content="Who wins when players can switch schools every year? The major programs get the talent and the wins; most players who move up end up in smaller roles.">
+<meta property="og:image" content="https://bkohlhepp10.github.io/transfer-of-power/thumbnail.png">
+<meta property="og:url" content="https://bkohlhepp10.github.io/transfer-of-power/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-expanded-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Women's college basketball · 2017–2026</p>
+    <h1>Transfer of Power</h1>
+    <span class="speed" aria-hidden="true"></span>
+    <p class="dek question-line">Who wins when players can switch schools every year?</p>
+    <p class="answer-line"><strong>The major programs get the talent and the wins. Most of the players who move <em>up</em> end up in smaller roles.</strong></p>
+    <ol class="summary">
+      <li><b>The talent moves up.</b> Mid-major players moving to a major conference: 15 in 2019, 114 in 2026.</li>
+      <li><b>The majors pull away.</b> Their rating edge grew from 22 to 26 points, and that bigger gap explains why upsets fell.</li>
+      <li><b>But their roles shrink.</b> Players who move up score about half as much, and transfers now fill 48% of major-conference minutes.</li>
+    </ol>
+    <p class="byline">By Bennett Kohlhepp · University of Wisconsin–Madison</p>
+    <figure class="drain" id="drain">
+      <div class="drain-head">
+        <p class="drain-title"><span id="drain-total">114</span> mid-major rotation players moved up to a major conference in <b id="drain-season">2025–26</b></p>
+        <div class="controls" role="group" aria-label="Season">
+          <button class="toggle" data-drain="2019" aria-pressed="false">2018–19</button>
+          <button class="toggle is-on" data-drain="2026" aria-pressed="true">2025–26</button>
+          <button class="toggle ghost" id="drain-replay" type="button">↻ Replay</button>
+        </div>
+      </div>
+      <svg id="drain-svg" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Flow diagram of mid-major rotation players moving to major conferences."></svg>
+      <figcaption>Each dot is one player. Ribbon thickness = players, drawn on the same scale for both seasons. The Pac-12 had only two teams left by 2025–26.</figcaption>
+      <div class="feeders" id="feeders" aria-live="polite"><p class="feeders-hint">Click a conference to see which schools fed it.</p></div>
+      <details class="data-table" data-for="drain-svg"><summary>View data table</summary></details>
+    </figure>
+
+    <div class="scorebug">
+    <div class="bug-cap"><span>2025–26</span><b>Stat line</b></div>
+    <div class="tiles">
+      <div class="tile"><span class="tile-num" data-countup="23.6" data-suffix="%">23.6%</span><span class="tile-label">of rotation players transferred in 2026, up from <b>4.9%</b> in 2019</span></div>
+      <div class="tile"><span class="tile-num" data-countup="114">114</span><span class="tile-label">mid-major players moved to a major conference in 2026, up from <b>15</b> in 2019</span></div>
+      <div class="tile"><span class="tile-num" data-countup="4.1" data-prefix="+" data-suffix=" pts">+4.1 pts</span><span class="tile-label">wider rating gap between major and mid-major teams since 2023</span></div>
+      <div class="tile"><span class="tile-num" data-countup="11.8" data-suffix="%">11.8%</span><span class="tile-label">of major vs. mid-major games are now upsets, down from <b>15.7%</b></span></div>
+    </div>
+    </div>
+    <p class="cues"><a class="scroll-cue" href="#explorer">Find your school ↓</a><a class="scroll-cue" href="#timeline">Read the story ↓</a></p>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="pat-mid" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f47230"/><rect width="3" height="8" fill="#ffd9c4"/></pattern>
+    <pattern id="pat-major" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#257de0"/><circle cx="4" cy="4" r="1.8" fill="#d6e7fb"/></pattern>
+  </defs>
+</svg>
+<div class="help-card" id="help-card" role="dialog" aria-labelledby="help-h" hidden>
+  <h2 id="help-h">Keyboard controls</h2>
+  <ul>
+    <li><kbd>Tab</kbd> move between controls</li>
+    <li><kbd>←</kbd> <kbd>→</kbd> move between schools in the transfer web</li>
+    <li><kbd>Enter</kbd> jump to the focused school or conference</li>
+    <li><kbd>P</kbd> patterns on or off</li>
+    <li><kbd>?</kbd> show or hide this card · <kbd>Esc</kbd> close</li>
+  </ul>
+</div>
+<main>
+
+<section class="chapter dash" id="explorer">
+  <div class="wrap-wide">
+  <div class="dash-head">
+    <div>
+      <p class="ch-num">Explore · Your school</p>
+      <h2>Pick your school</h2>
+      <p>Choose a team and every view below updates: who it gained, who it lost, and how it rode the transfer era.</p>
+    </div>
+    <div class="dash-tools">
+      <button type="button" class="tool-btn" id="keys-open" aria-controls="keys" aria-expanded="false">Keys to the game</button>
+      <details class="viewing" id="viewing">
+        <summary class="tool-btn">Viewing options</summary>
+        <div class="viewing-panel">
+          <label><input type="checkbox" id="pref-patterns"> <span><b>Patterns</b><small>Stripes for mid-majors, dots for majors, so color is never the only clue</small></span></label>
+          <label><input type="checkbox" id="pref-large"> <span><b>Larger text</b><small>Bigger words and chart labels</small></span></label>
+          <label><input type="checkbox" id="pref-calm"> <span><b>Reduce motion</b><small>No animated dots or count-ups</small></span></label>
+          <p class="viewing-hint">Press <kbd>?</kbd> anytime for keyboard controls.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <section class="keys" id="keys" aria-labelledby="keys-h" hidden>
+    <h3 id="keys-h">Keys to the game</h3>
+    <ol>
+      <li><b>Pick a school.</b> Tap a Big Ten jersey or search any Division I team. Everything below follows it.</li>
+      <li><b>Follow the web.</b> Click any school in the transfer web to jump there and see where its players went.</li>
+      <li><b>Click a conference</b> in the flow diagram at the top to see which schools fed it.</li>
+    </ol>
+    <button type="button" class="keys-close" id="keys-close">Got it</button>
+  </section>
+
+  <div class="b10" role="group" aria-labelledby="b10-label">
+    <p class="b10-label" id="b10-label">Big Ten</p>
+    <div class="b10-row" id="b10-row"></div>
+  </div>
+  <label class="school-label" for="school">Or any Division I school</label>
+  <select id="school" class="school-select"></select>
+
+  <div class="school-strip" id="school-strip" aria-live="polite"></div>
+  <p id="school-summary" class="school-summary sr-only" aria-live="polite"></p>
+
+  <div class="dash-grid">
+    <figure class="chart-card web-card">
+      <svg id="web-svg" viewBox="0 0 640 460" role="group" aria-label="Transfer web for the selected school"></svg>
+      <figcaption>The transfer web: schools the selected team traded rotation players with since 2019. Left column = schools it mostly took players from, right column = schools it mostly lost players to; thicker links and bigger dots = more players. Orange = mid-major, blue = major. Click a school, or use the arrow keys and Enter, to jump to it.</figcaption>
+    </figure>
+    <div class="dash-side">
+      <figure class="chart-card">
+        <svg id="flow-svg" viewBox="0 0 520 200" role="img" aria-label="Arrivals and departures for the selected school"></svg>
+        <figcaption>Where its transfers came from and went, since 2019.</figcaption>
+      </figure>
+      <figure class="chart-card">
+        <div id="chart-school-rating" class="chart chart-short" role="img" aria-label="Line chart of the selected school's rating by season."></div>
+        <figcaption>Schedule-adjusted rating by season, in the school's own color. Dotted lines are the average major and mid-major team.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="school-lists dash-box">
+    <div class="boxscore"><h3><span>Left</span> <span id="school-out-n">0</span></h3>
+      <div class="bs-wrap" tabindex="0" role="region" aria-label="Players who left by transfer"><table>
+        <thead><tr><th scope="col">Season</th><th scope="col">To</th><th scope="col" title="Points per game before → after">PTS</th></tr></thead>
+        <tbody id="school-out"></tbody></table></div></div>
+    <div class="boxscore"><h3><span>Arrived</span> <span id="school-in-n">0</span></h3>
+      <div class="bs-wrap" tabindex="0" role="region" aria-label="Players who arrived by transfer"><table>
+        <thead><tr><th scope="col">Season</th><th scope="col">From</th><th scope="col" title="Points per game before → after">PTS</th></tr></thead>
+        <tbody id="school-in"></tbody></table></div></div>
+  </div>
+  <p class="bs-key">PTS = points per game in the last season at the old school → first season at the new one.</p>
+  </div>
+</section>
+
+<section id="timeline" class="wrap">
+  <div class="board">
+  <div class="board-head">
+    <div>
+      <h2>Four rule changes in five years</h2>
+      <p>Together they turned college basketball into a free market for players.</p>
+    </div>
+    <svg class="play" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arrowtip" d="M1 1 L9 5 L1 9"/></marker></defs>
+      <g fill="none" stroke-linecap="round" stroke-width="4">
+        <circle class="o" cx="38" cy="160" r="15"/><circle class="o" cx="78" cy="118" r="15"/><circle class="o" cx="104" cy="168" r="15"/>
+        <path class="x" d="M222 22l22 22M244 22l-22 22M252 66l22 22M274 66l-22 22M204 104l22 22M226 104l-22 22"/>
+        <path class="route" d="M50 150 C 100 120 160 70 214 40" stroke-dasharray="2 11" marker-end="url(#arrowhead)"/>
+        <path class="route" d="M92 110 C 140 96 196 84 244 78" stroke-dasharray="2 11" marker-end="url(#arrowhead)"/>
+        <path class="route" d="M118 160 C 150 152 176 136 198 122" stroke-dasharray="2 11" marker-end="url(#arrowhead)"/>
+      </g>
+      <text class="lbl" x="10" y="188">mid-majors</text><text class="lbl" x="214" y="14">majors</text>
+    </svg>
+  </div>
+    <ol class="timeline">
+      <li><span class="t-date">Apr 2021</span><b>One-time transfer</b>Players can transfer once without sitting out a year.</li>
+      <li><span class="t-date">Jul 2021</span><b>NIL</b>Players can be paid for their name, image and likeness.</li>
+      <li><span class="t-date">Apr 2024</span><b>Unlimited transfers</b>Immediate eligibility for every transfer, not just the first.</li>
+      <li><span class="t-date">Jul 2025</span><b>Revenue sharing</b>The House settlement lets schools pay players directly.</li>
+    </ol>
+    <p class="note">Seasons are labeled by the year they end: <b>2022</b> means the 2021–22 season, the first played under NIL and the one-time transfer rule. In the before/after comparisons below, <b>“before” is 2017–2022</b> and <b>“after” is 2023–2026</b>.</p>
+  </div>
+</section>
+
+<section class="chapter wrap" id="ch1">
+  <p class="ch-num">Act 1 · The talent moves up</p>
+  <h2>One in four rotation players now changes schools every year</h2>
+  <p>A <b>rotation player</b> plays 10+ games and 10+ minutes a game. In 2019, 1 in 20 of them changed schools. By 2026, nearly 1 in 4 did.</p>
+  <div class="jerseys" id="jerseys" role="img" aria-label="Out of every 20 rotation players, 1 transferred in 2018–19 and about 5 transferred in 2025–26."></div>
+  <figure class="chart-card">
+    <div id="chart-rate" class="chart" role="img" aria-label="Bar chart: share of rotation players who transferred rose from 4.9% in 2019 to 23.6% in 2026."></div>
+    <figcaption>Share of rotation players who transferred into each season. Transfers can only be tracked from 2019, the first season with a prior year to compare against.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter sub wrap" id="ch2">
+  <h3>And the fastest-growing move is mid-major to major</h3>
+  <p>A <b>major conference</b> here means the SEC, Big Ten, ACC, Big 12, Big East or Pac-12; everyone else is a <b>mid-major</b>. Every kind of move grew, but <span class="hl hl-up">mid-major to major</span> grew fastest: <b>7.6×</b>, from 15 to 114.</p>
+  <div class="controls" role="group" aria-label="Show transfers as">
+    <button class="toggle is-on" data-flowmode="count" aria-pressed="true">Number of players</button>
+    <button class="toggle" data-flowmode="index" aria-pressed="false">Growth since 2019</button>
+  </div>
+  <figure class="chart-card">
+    <div id="chart-flows" class="chart" role="img" aria-label="Line chart of rotation-player transfers by direction, 2019 to 2026. All four directions grew. Mid-major to major conference moves grew fastest, 7.6 times, from 15 in 2019 to 114 in 2026."></div>
+    <figcaption>Rotation-player transfers by direction. “Major” = SEC, Big Ten, ACC, Big 12, Big East or Pac-12 in that season. On phones, tap a legend item to hide or show a line.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter wrap" id="ch3">
+  <p class="ch-num">Act 2 · The majors pull away</p>
+  <h2>Major-conference teams pulled further ahead</h2>
+  <p>Each team's <b>rating</b> is its average point margin, adjusted for how strong its opponents were.</p>
+  <div class="gapboard" role="img" aria-label="Scoreboard: on a neutral court, the average major team would be favored over the average mid-major by 21.8 points in 2017 to 2022 and by 25.9 points in 2023 to 2026.">
+    <div class="gb-title">Neutral court · average major vs. average mid-major</div>
+    <div class="gb-row"><span class="gb-era">2017–22</span><span class="gb-team gb-major">Major</span><span class="gb-line">by</span><span class="gb-score">21.8</span></div>
+    <div class="gb-row gb-now"><span class="gb-era">2023–26</span><span class="gb-team gb-major">Major</span><span class="gb-line">by</span><span class="gb-score">25.9</span><span class="gb-delta">+4.1</span></div>
+  </div>
+  <figure class="chart-card">
+    <div id="chart-gap" class="chart" role="img" aria-label="Line chart on an axis starting at zero: rating gap between major and mid-major teams averaged 21.8 points from 2017 to 2022 and 25.9 points from 2023 to 2026, a rise of 4.1 points."></div>
+    <figcaption>Average rating of major-conference teams minus average rating of all other Division I teams. The axis starts at zero. Dashed lines show the average for each era; the bracket shows how much it grew. The 2021 bump comes from the COVID season, when most teams played only conference games.</figcaption>
+  </figure>
+  <div class="split">
+    <div class="big-stat"><span class="big-num">100%</span><span>of the 25 highest-rated teams came from major conferences in 2023, 2025 and 2026, up from <b>84–96%</b> in most earlier seasons.</span></div>
+    <figure class="chart-card small">
+      <div id="chart-top25" class="chart chart-grid" role="img" aria-label="Grid of the 25 highest-rated teams in each season, 2017 to 2026. Each row has 25 squares, one per team; blue squares are major-conference teams. Counts: 24, 23, 22, 21, 25, 23, 25, 24, 25 and 25 of 25."></div>
+      <figcaption>Each square is one of the season's 25 highest-rated teams. Blue = major conference, gray = mid-major.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter sub wrap" id="ch4">
+  <h3>That gap is why mid-majors win fewer games against them</h3>
+  <p>An <b>upset</b> is a mid-major beating a major team. Upsets fell from <b>15.7%</b> to <b>11.8%</b> of those games, and the bigger talent gap alone predicts the whole drop. The underdogs aren't playing worse; they're facing better rosters. <a href="#how">How do we know?</a></p>
+  <figure class="chart-card">
+    <div id="chart-upsets" class="chart" role="img" aria-label="Bar chart: share of major vs mid-major games won by the mid-major. It averaged 15.7% from 2017 to 2022 and fell to 11.8% from 2023 to 2026, with a low of 9.3% in 2023."></div>
+    <div class="compare" role="group" aria-label="2023–26 upset rate: predicted versus actual">
+      <div class="cmp-title">2023–26 upset rate</div>
+      <div class="cmp-item"><span class="cmp-num">10.8%</span><span class="cmp-lab">predicted by the wider gap</span></div>
+      <div class="cmp-vs" aria-hidden="true">vs.</div>
+      <div class="cmp-item"><span class="cmp-num cmp-actual">11.8%</span><span class="cmp-lab">what actually happened</span></div>
+      <p class="cmp-note">The gap explains the whole drop. At the same gap, underdogs win as often as before.</p>
+    </div>
+    <figcaption>Share of major vs. mid-major games won by the mid-major (both teams Division I). Dashed lines show the average for each era: 3,728 games before and 2,839 after. The prediction comes from a logistic model fitted on 2017–22 games (ratings come from the same seasons' games, so treat it as a close estimate).</figcaption>
+  </figure>
+</section>
+
+<section class="chapter wrap" id="ch5">
+  <p class="ch-num">Act 3 · But their roles shrink</p>
+  <h2>The stars who move up play a smaller role</h2>
+  <p>Players who move up were usually the star at their old school. At the major program they score about half as much and play 8 fewer minutes. That was true before NIL too; what changed is how many make the move: <b>106</b> in 2019–22, <b>336</b> in 2023–26.</p>
+  <div class="guess" id="guess">
+    <label for="guess-input"><b>Guess first:</b> of the mid-major players who moved up to a major conference from 2023 to 2026, what share scored <i>more</i> at their new school?</label>
+    <div class="guess-row">
+      <input type="range" id="guess-input" min="0" max="100" step="1" value="50" aria-describedby="guess-value">
+      <output id="guess-value" for="guess-input">50%</output>
+      <button class="toggle" id="guess-btn" type="button">Reveal</button>
+    </div>
+    <p id="guess-result" class="guess-result" aria-live="polite"></p>
+  </div>
+  <div class="controls" role="group" aria-label="Measure">
+    <button class="toggle is-on" data-twist="ppg" aria-pressed="true">Points per game</button>
+    <button class="toggle" data-twist="mpg" aria-pressed="false">Minutes per game</button>
+  </div>
+  <figure class="chart-card">
+    <svg id="stars-svg" class="stars" viewBox="0 0 480 222" role="img" aria-label="Two stars sized by points per game."></svg>
+    <div id="chart-twist" class="chart chart-short" role="img" aria-label="Dumbbell chart: players moving from mid-major to major scored about 11.7 points before the move and 6.6 after, in both eras."></div>
+    <figcaption>Average for rotation players who moved from a mid-major to a major conference, in their last season before the move and their first season after. Star <i>area</i> matches the 2023–26 averages.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter sub wrap" id="ch-bought">
+  <h3>And the majors now fill half their minutes with transfers</h3>
+  <p>A star who moves up has more competition for minutes: players who started at another school played <b>14%</b> of major-conference minutes in 2019 and <b>48%</b> in 2026. Transfers from mid-majors alone went from <b>4%</b> to <b>18%</b>.</p>
+  <figure class="chart-card">
+    <div id="chart-bought" class="chart" role="img" aria-label="Stacked bar chart of minutes on major-conference teams by where players started, 2019 to 2026. Transfers from mid-majors rose from 4.4% to 18.1% of minutes; transfers from other majors from 9.7% to 30.2%; players who started at the school fell from 85.9% to 51.7%."></div>
+    <figcaption>Share of all minutes played on major-conference teams. A transfer is a player whose first team in the data (from 2015–16) was a different school, so a few earlier transfers count as “started at the school,” mostly in 2019.</figcaption>
+  </figure>
+</section>
+
+<aside class="wrap aside-note" id="ch6" aria-labelledby="crowds-h">
+  <h2 id="crowds-h">Who got the crowds?</h2>
+  <p>Major-conference home games now draw about <b>3,200</b> fans; mid-majors, under <b>700</b>. Women's basketball got more popular everywhere, so this one isn't only about talent.</p>
+  <div class="arena" id="arena" role="img" aria-label="Arena seats, one seat per 100 fans: a typical major-conference home game in 2025–26 fills 32 seats; a mid-major game fills 7."></div>
+</aside>
+
+
+
+<section class="wrap takeaway">
+  <h2>So who wins?</h2>
+  <p><b>The major programs.</b> They recruit mid-major players after those players have proven themselves, pull further ahead, and lose to mid-majors less often. <b>Not most of the players who move up:</b> they trade a starring role for a smaller one. <b>And not the mid-majors,</b> who lose their best players every spring.</p>
+  <p class="note">This shows timing, not proof of cause: the extra COVID eligibility year and conference realignment happened in the same years.</p>
+  <p class="question">What happens to mid-major programs when their best players can leave every spring?</p>
+</section>
+
+<section class="wrap how" id="how">
+  <h2>How do we know?</h2>
+  <details>
+    <summary>Is the drop in upsets real, or luck?</summary>
+    <p>Across 6,567 games between a major and a mid-major team, the mid-major won 15.7% of 3,728 games before 2023 and 11.8% of 2,839 after. A two-proportion z-test gives z = 4.56: a drop this large would happen by luck less than 1 time in 10,000.</p>
+  </details>
+  <details>
+    <summary>Is it only because the gap got bigger?</summary>
+    <p>A logistic regression trained on 2017–22 games predicts each game's upset chance from the rating gap and home court. Applied to 2023–26, the bigger gaps alone predict 10.8% upsets; the real rate was 11.8%. Adding an era term gives +0.16 (p = 0.09), so there's no sign the underdogs got worse at the same gap. The ratings come from the same seasons' games, so treat the prediction as a close estimate.</p>
+  </details>
+  <details>
+    <summary>Does the definition of “major” matter?</summary>
+    <p>Conferences changed members in these years, so I reran the results four ways. The gap grows about 4 points under every definition. Upsets fall under every one too, but by less when each team keeps its 2021 conference, so realignment explains part of the upset drop.</p>
+  <div class="table-wrap">
+      <table>
+        <thead><tr><th>Definition of “major”</th><th>Gap before</th><th>Gap after</th><th>Upsets before</th><th>Upsets after</th></tr></thead>
+        <tbody id="robust-body"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section class="wrap limits" id="limits">
+  <h2>What the data can't show</h2>
+  <ul>
+    <li><b>Money:</b> there are no NIL deals or salaries in the data.</li>
+    <li><b>Why players moved:</b> coaching changes, playing time and location aren't in box scores.</li>
+    <li><b>Everyone else:</b> players outside the rotation, or who left Division I, aren't counted.</li>
+    <li><b>Early attendance:</b> it starts in 2020 and is missing for some games.</li>
+  </ul>
+</section>
+
+<section class="wrap methods" id="methods">
+  <h2>Data and methods</h2>
+  <details open>
+    <summary>How this was built</summary>
+    <ul>
+      <li><b>Data:</b> NCAA women's basketball game, team and player box scores (ESPN, via the SportsDataverse wehoop project), provided for Bucky's Data Viz Challenge. About 114,700 games and 1.7 million player-game rows from 2006 to 2026; this story uses 2017 to 2026.</li>
+      <li><b>Pipeline:</b> Python, PyArrow and DuckDB (SQL on the raw Parquet files), with window functions to track each player from one season to the next. Charts are made with Plotly.js.</li>
+      <li><b>Major conferences:</b> SEC, Big Ten, ACC, Big 12, Big East and Pac-12, counted in every season. Each team's conference is the one it played the most games in that season.</li>
+      <li><b>Division I:</b> a team that hosted 5 or more home games that season. Only games between two Division I teams are counted.</li>
+      <li><b>Ratings:</b> Simple Rating System. Each team's average margin plus its average opponent's rating, repeated until the numbers settle.</li>
+      <li><b>Rotation player:</b> 10 or more games and 10 or more minutes per game, a common cutoff in basketball analytics.</li>
+      <li><b>Statistics:</b> two-proportion z-test (statsmodels) for the change in upset rate: z = 4.56, p ≈ 0.000005.</li>
+      <li><b>Upset model:</b> logistic regression (statsmodels) of mid-major wins on the rating gap and home court, fitted on 2017–22 games and applied to 2023–26. Adding an era term gives +0.16 (p = 0.09): no sign that mid-majors got worse at the same gap.</li>
+      <li><b>Built vs. bought:</b> a player counts as a transfer when their first team in the data (from 2015–16) was a different school.</li>
+      <li><b>Code:</b> every number on this page comes from the notebook in the <a href="https://github.com/bkohlhepp10/transfer-of-power">transfer-of-power GitHub repository</a> (<a href="https://github.com/bkohlhepp10/transfer-of-power/blob/main/talent_drain_v2.ipynb">open the notebook</a>).</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Caveats</summary>
+    <ul>
+      <li>This shows timing, not proof of cause. Other changes happened in the same years, including the extra COVID eligibility year and conference realignment.</li>
+      <li>Transfers are inferred from box scores. Players who transferred and didn't reach 10 games or 10 minutes a game are not counted.</li>
+      <li>Attendance is as reported in box scores and is missing for some games.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Sources</summary>
+    <ul class="sources">
+      <li>SportsDataverse, <a href="https://github.com/sportsdataverse/wehoop-wbb-data">wehoop-wbb-data</a> (NCAA women's basketball data from ESPN)</li>
+      <li>UW–Madison DAPIR, <a href="https://data.wisc.edu/buckys-data-viz-challenge">Bucky's Data Viz Challenge</a></li>
+      <li>Sports-Reference, <a href="https://www.sports-reference.com/blog/2015/03/srs-calculation-details/">SRS Calculation Details</a></li>
+      <li>Gong &amp; Chen (2024), <a href="https://doi.org/10.1515/jqas-2022-0120">Estimating positional plus-minus in the NBA</a>, <i>Journal of Quantitative Analysis in Sports</i></li>
+      <li>EvanMiya, <a href="https://blog.evanmiya.com/p/how-to-build-a-roster-in-the-modern">How to Build a Roster in the Modern Portal Era</a></li>
+      <li>ESPN, <a href="https://global.espn.com/college-sports/story/_/id/31353578/ncaa-1-transfer-rule-clears-last-step-starts-2021-22-academic-year">NCAA one-time transfer rule clears last step</a> (Apr 2021)</li>
+      <li>ESPN, <a href="https://global.espn.com/college-football/story/_/id/39963389/ncaa-approves-new-transfer-rule-allowing-immediate-eligibility">NCAA approves transfer rule allowing immediate eligibility</a> (Apr 2024)</li>
+      <li>Swimming World, <a href="https://www.swimmingworldmagazine.com/news/the-college-sports-overhaul-a-timeline-of-the-transition-to-new-era">The College Sports Overhaul: A Timeline</a></li>
+      <li>CBS Sports, <a href="https://www.cbssports.com/college-football/news/house-v-ncaa-settlement-approved-landmark-decision-opens-door-for-revenue-sharing-in-college-athletics">House v. NCAA settlement approved</a> (Jun 2025)</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Made by Bennett Kohlhepp, Computer Science, Data Science and Spanish, UW–Madison ’27 · Bucky's Data Viz Challenge 2027</p>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<script defer src="data.js"></script>
+<script defer src="data_extra.js"></script>
+<script defer src="app.js"></script>
+<script defer src="extras.js"></script>
+<script defer src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.ipynb_checkpoints
+
+# old fonts no longer used by the site
+fonts/inter-*.woff2
+fonts/bebas-neue.woff2
