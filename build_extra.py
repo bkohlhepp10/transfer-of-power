@@ -143,7 +143,39 @@ for season, major, share, from_mid in bought:
     built_bought.setdefault(int(season), {})["major" if major else "mid"] = [share, from_mid]
 print("built vs bought 2019 / 2026:", built_bought[2019], built_bought[2026])
 
-extra = {"upset_model": upset_model, "built_bought": built_bought, "guess": {"up": int(up), "n": int(n)}, "sankey": sankey, "teams": teams, "moves": moves,
+# ---------- What happens to a mid-major that loses a player to a major? ----------
+# For each mid-major team (mid-major in both seasons), compare its rating change from one season to the next
+# when at least one rotation player left it for a major conference in between, against teams that lost no one up.
+# Controls: the team's prior rating (good teams tend to slip back anyway), other transfers out, and the season.
+mm = con.execute("""
+    WITH base AS (
+      SELECT r0.season AS s, r0.team_id, r0.rating AS r0, r1.rating - r0.rating AS d
+      FROM team_ratings r0
+      JOIN team_ratings r1 ON r1.team_id = r0.team_id AND r1.season = r0.season + 1
+      JOIN team_seasons t0 ON t0.team_id = r0.team_id AND t0.season = r0.season
+      JOIN team_seasons t1 ON t1.team_id = r0.team_id AND t1.season = r0.season + 1
+      WHERE t0.is_major = 0 AND t1.is_major = 0 AND r0.season + 1 >= 2019),
+    up AS (SELECT team_id, next_season - 1 AS s, COUNT(*) AS n_up FROM transfer_flows
+           WHERE from_major = 0 AND to_major = 1 GROUP BY ALL),
+    anyout AS (SELECT team_id, next_season - 1 AS s, COUNT(*) AS n_out FROM transfers GROUP BY ALL)
+    SELECT b.*, COALESCE(n_up, 0) AS n_up, COALESCE(n_out, 0) AS n_out
+    FROM base b LEFT JOIN up USING (team_id, s) LEFT JOIN anyout USING (team_id, s)""").df()
+mm["lost"] = (mm.n_up > 0).astype(int)
+mm["other"] = mm.n_out - mm.n_up
+mm["after"] = (mm.s + 1 >= 2023).astype(int)
+mid_major = {}
+for era, name in [(0, "before"), (1, "after")]:
+    sub = mm[mm.after == era]
+    fit = smf.ols("d ~ lost + other + r0 + C(s)", sub).fit(cov_type="HC1")
+    lo, hi = fit.conf_int().loc["lost"]
+    mid_major[name] = {"est": round(fit.params["lost"], 2), "lo": round(lo, 2), "hi": round(hi, 2),
+                       "p": float(fit.pvalues["lost"]), "teams": int(len(sub)), "lost": int(sub.lost.sum()),
+                       "share": round(100 * sub.lost.mean(), 1)}
+both = smf.ols("d ~ lost * after + other + r0 + C(s)", mm).fit(cov_type="HC1")
+mid_major["diff_p"] = float(both.pvalues["lost:after"])
+print("mid-majors that lose a player up:", mid_major)
+
+extra = {"upset_model": upset_model, "mid_major": mid_major, "built_bought": built_bought, "guess": {"up": int(up), "n": int(n)}, "sankey": sankey, "teams": teams, "moves": moves,
          "n": {"upset_games": upset_n, "rated_teams": team_n, "attendance_games": att_n}}
 js = "// Built by build_extra.py from the challenge dataset. Do not edit by hand.\nconst EXTRA = " + json.dumps(extra, separators=(",", ":")) + ";\n"
 (here / "data_extra.js").write_text(js)

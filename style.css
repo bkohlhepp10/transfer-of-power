@@ -615,3 +615,9 @@ html.calm *, html.calm *::before, html.calm *::after { animation: none !importan
 .patterns .seat-mid { fill: url(#pat-mid); } .patterns .seat-major { fill: url(#pat-major); }
 details.viewing { background: none; border: 0; padding: 0; margin: 0; border-radius: 0; }
 .keys b, .keys li { color: inherit; }
+
+/* Round 6: the hero summary doubles as a 30-second version that jumps to each act */
+.summary a { color: inherit; text-decoration: none; display: block; border-radius: 4px; }
+.summary a:hover b, .summary a:focus-visible b { text-decoration: underline; text-decoration-color: var(--orange, #f47230); text-underline-offset: 3px; }
+.summary a::after { content: " ↓"; color: var(--hero-ink-2); }
+.summary a:focus-visible { outline: 3px solid #f47230; outline-offset: 3px; }

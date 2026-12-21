@@ -190,6 +190,7 @@ function drawGap() {
 
   // Top 25 as a grid: one square per ranked spot, one row per season
   const el = document.getElementById("chart-top25");
+  if (!el) return;   // the top-25 grid was cut from the page
   const size = Math.max(5, Math.min(12, ((el.clientWidth || 320) - 100) / 25 * 0.8));
   const xs = [], ys = [], colors = [], hover = [], labels = [];
   rows.forEach(r => {
@@ -250,6 +251,7 @@ function drawUpsets() {
 let twistMeasure = "ppg";
 
 function drawTwist() {
+  if (!document.getElementById("chart-twist")) return;   // the dumbbell chart was cut; the stars show the same numbers
   const rows = DATA.twist;
   const unit = twistMeasure === "ppg" ? "points" : "minutes";
   const sep = isNarrow() ? "<br>" : " ";
@@ -322,6 +324,30 @@ function drawBought() {
     yaxis: { range: [0, 100], ticksuffix: "%", dtick: 25 },
     shapes: band.shapes,
     annotations: narrow ? band.annotations : [...band.annotations, ...labels],
+  }), CONFIG);
+}
+
+// ---------- Mid-majors that lose a player to a major ----------
+function drawMid() {
+  const M = EXTRA.mid_major;
+  const rows = [["2019–22", M.before, "--muted-1"], ["2023–26", M.after, "--mid"]];
+  const fmtPts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  const narrow = isNarrow();
+  Plotly.react("chart-mid", [{
+    type: "scatter", mode: "markers", x: rows.map(r => r[1].est), y: rows.map(r => r[0]),
+    marker: { size: 16, color: rows.map(r => css(r[2])), line: { width: 2, color: css("--bg") } },
+    error_x: { type: "data", symmetric: false, array: rows.map(r => r[1].hi - r[1].est), arrayminus: rows.map(r => r[1].est - r[1].lo),
+               color: css("--ink-2"), thickness: 2.5, width: 8 },
+    customdata: rows.map(r => [r[1].lo, r[1].hi, r[1].lost, r[1].teams]),
+    hovertemplate: "<b>%{y}</b><br>%{x:+.1f} points (95% range %{customdata[0]:+.1f} to %{customdata[1]:+.1f})<br>%{customdata[2]} of %{customdata[3]} team-seasons lost a player up<extra></extra>",
+  }], baseLayout({
+    margin: { l: 70, r: 20, t: 10, b: 56 },
+    xaxis: { range: [-4.5, 2], zeroline: true, zerolinecolor: css("--ink-3"), zerolinewidth: 1.5, dtick: 1,
+             title: { text: narrow ? "Rating change vs. similar teams" : "Rating change the next season vs. similar mid-majors (points)", font: { size: 13 } } },
+    yaxis: { autorange: "reversed", tickfont: { size: 14 } },
+    annotations: rows.map(r => ({ x: r[1].est, y: r[0], yshift: 20, showarrow: false, text: `<b>${fmtPts(r[1].est)}</b>`,
+                                  font: { size: 14, color: css(r[2] === "--mid" ? "--mid-text" : "--ink-2") } })),
+    showlegend: false,
   }), CONFIG);
 }
 
@@ -410,7 +436,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // After that, drawAll() redraws only the charts already drawn (for dark mode or a phone-width change).
 const DRAWERS = {
   "chart-rate": drawRate, "chart-flows": drawFlows, "chart-gap": drawGap,
-  "chart-upsets": drawUpsets, "chart-twist": drawTwist, "chart-bought": drawBought, "chart-attendance": drawAttendance,
+  "chart-upsets": drawUpsets, "chart-twist": drawTwist, "chart-bought": drawBought, "chart-mid": drawMid, "chart-attendance": drawAttendance,
 };
 const drawn = new Set();
 function drawAll() { drawn.forEach(id => DRAWERS[id]()); }

@@ -397,6 +397,9 @@ function drawSchool() {
 
 // ---------- "View data table" under each chart ----------
 const TABLES = {
+  "chart-mid": () => [["Seasons", "Rating change vs. similar mid-majors", "95% range", "Team-seasons that lost a player up", "All mid-major team-seasons"],
+    [["2019–22", EXTRA.mid_major.before], ["2023–26", EXTRA.mid_major.after]].map(([lab, m]) =>
+      [lab, (m.est > 0 ? "+" : "") + m.est.toFixed(1), `${m.lo.toFixed(1)} to ${m.hi.toFixed(1)}`, m.lost, fmt(m.teams)])],
   "chart-rate": () => [["Season", "Transfers", "Rotation players", "Transfer rate"],
     DATA.transfer_rate.map(r => [seasonLabel(r.season), r.transfers, fmt(r.rotation_players), r.transfer_rate_pct + "%"])],
   "chart-flows": () => {
@@ -414,7 +417,7 @@ const TABLES = {
   "chart-bought": () => [["Season", "From a mid-major", "From a major", "Started at the school"],
     Object.keys(EXTRA.built_bought).map(Number).sort().map(y => { const m = EXTRA.built_bought[y].major;
       return [seasonLabel(y), m[1] + "%", (m[0] - m[1]).toFixed(1) + "%", (100 - m[0]).toFixed(1) + "%"]; })],
-  "chart-twist": () => [["Era", "Players", "Points before", "Points after", "Minutes before", "Minutes after"],
+  "stars-svg": () => [["Era", "Players", "Points before", "Points after", "Minutes before", "Minutes after"],
     DATA.twist.map(r => [r.era.startsWith("before") ? "2019–22" : "2023–26", r.players, r.ppg_before_move, r.ppg_after_move, r.mpg_before_move, r.mpg_after_move])],
   "chart-attendance": () => [["Season", "Major median", "Mid-major median", "Games (major / mid-major)"],
     DATA.attendance.map(r => [seasonLabel(r.season), fmt(Math.round(r.major_median)), fmt(Math.round(r.midmajor_median)),
@@ -473,3 +476,11 @@ addChapterLinks();
 document.querySelectorAll("[data-twist]").forEach(b => b.addEventListener("click", () => setTimeout(drawStars)));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawExtras);
 window.addEventListener("resize", () => { clearTimeout(window.__rs); window.__rs = setTimeout(() => { if (schoolDrawn) drawSchool(); drawDrain(false); }, 200); });
+
+// A link to a collapsed answer ("How do we know?") opens it
+function openTarget() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") el.open = true;
+}
+window.addEventListener("hashchange", openTarget);
+openTarget();

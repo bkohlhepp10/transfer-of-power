@@ -54,3 +54,8 @@ then open http://localhost:8000. After re-running the notebook, run `python buil
 
 Accessibility: axe-core (0 violations), WCAG AA contrast in light and dark mode, keyboard access, reduced motion.
 Lighthouse: Performance 94, Accessibility 100, Best Practices 100.
+
+## Checked against outside sources
+
+- **Transfers:** 10 mid-major-to-major transfers drawn at random from the 2025–26 data all match the schools' official signing announcements and rosters.
+- **Ratings:** 21 of the final 2025–26 AP Top 25 teams are in this project's top 25 (the other 4 rank 26th–35th); rank correlation 0.84.
