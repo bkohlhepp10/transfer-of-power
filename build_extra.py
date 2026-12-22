@@ -166,16 +166,61 @@ mm["after"] = (mm.s + 1 >= 2023).astype(int)
 mid_major = {}
 for era, name in [(0, "before"), (1, "after")]:
     sub = mm[mm.after == era]
-    fit = smf.ols("d ~ lost + other + r0 + C(s)", sub).fit(cov_type="HC1")
+    fit = smf.ols("d ~ lost + other + r0 + C(s)", sub).fit(cov_type="cluster", cov_kwds={"groups": sub.team_id})
     lo, hi = fit.conf_int().loc["lost"]
     mid_major[name] = {"est": round(fit.params["lost"], 2), "lo": round(lo, 2), "hi": round(hi, 2),
                        "p": float(fit.pvalues["lost"]), "teams": int(len(sub)), "lost": int(sub.lost.sum()),
                        "share": round(100 * sub.lost.mean(), 1)}
-both = smf.ols("d ~ lost * after + other + r0 + C(s)", mm).fit(cov_type="HC1")
+both = smf.ols("d ~ lost + lost:after + other + r0 + C(s)", mm).fit(cov_type="cluster", cov_kwds={"groups": mm.team_id})
 mid_major["diff_p"] = float(both.pvalues["lost:after"])
 print("mid-majors that lose a player up:", mid_major)
 
-extra = {"upset_model": upset_model, "mid_major": mid_major, "built_bought": built_bought, "guess": {"up": int(up), "n": int(n)}, "sankey": sankey, "teams": teams, "moves": moves,
+# Robustness checks quoted under "How do we know?" (2023-26, standard errors clustered by team)
+more = con.execute("""
+    WITH pts AS (
+      SELECT a.team_id, a.season AS s, a.ppg * a.games AS pts, b.athlete_id IS NOT NULL AS back
+      FROM player_seasons a LEFT JOIN player_seasons b
+        ON b.athlete_id = a.athlete_id AND b.season = a.season + 1 AND b.team_id = a.team_id)
+    SELECT p.team_id, p.s, COALESCE(SUM(pts) FILTER (WHERE back), 0) / NULLIF(SUM(pts), 0) AS returning,
+           ANY_VALUE(r.rating) AS rprev
+    FROM pts p LEFT JOIN team_ratings r ON r.team_id = p.team_id AND r.season = p.s - 1
+    GROUP BY p.team_id, p.s""").df()
+chk = mm[mm.after == 1].merge(more, on=["team_id", "s"]).dropna()
+checks = {}
+for name, formula in {
+    "two_seasons": "d ~ lost + other + r0 + rprev + C(s)",                 # was the team already sliding?
+    "own_team": "d ~ lost + other + r0 + C(s) + C(team_id)",               # each team against itself
+    "returning": "d ~ lost + returning + r0 + rprev + C(s)",               # same share of scoring coming back
+}.items():
+    fit = smf.ols(formula, chk).fit(cov_type="cluster", cov_kwds={"groups": chk.team_id})
+    lo, hi = fit.conf_int().loc["lost"]
+    checks[name] = {"est": round(fit.params["lost"], 2), "lo": round(lo, 2), "hi": round(hi, 2)}
+mid_major["checks"] = checks
+print("checks:", checks)
+
+# ---------- What if they had stayed? ----------
+# For each mid-major player who moved up the next season, find rotation players who STAYED at their mid-major
+# that same season with similar scoring (within 1.5 points) and minutes (within 3), and compare the next season.
+movers = con.execute("""SELECT season AS s, next_season AS ns, ppg AS p0, mpg AS m0, next_ppg AS p1, next_mpg AS m1
+    FROM transfer_flows WHERE from_major = 0 AND to_major = 1 AND next_season = season + 1 AND next_season >= 2023""").df()
+stayers = con.execute("""SELECT a.season AS s, a.ppg AS p0, a.mpg AS m0, b.ppg AS p1, b.mpg AS m1
+    FROM player_seasons a JOIN player_seasons b ON b.athlete_id = a.athlete_id AND b.season = a.season + 1 AND b.team_id = a.team_id
+    JOIN team_seasons x ON x.team_id = a.team_id AND x.season = a.season
+    JOIN team_seasons y ON y.team_id = b.team_id AND y.season = b.season
+    WHERE x.is_major = 0 AND y.is_major = 0 AND a.games >= 10 AND a.mpg >= 10""").df()
+pairs = []
+for m in movers.itertuples():
+    z = stayers[(stayers.s == m.s) & ((stayers.p0 - m.p0).abs() <= 1.5) & ((stayers.m0 - m.m0).abs() <= 3)]
+    if len(z):
+        pairs.append((m.p1, z.p1.mean(), m.m1, z.m1.mean(), m.p1 > m.p0, (z.p1 > z.p0).mean(), z.p0.mean(), z.m0.mean()))
+mean = [sum(c) / len(pairs) for c in zip(*pairs)]
+stayed = {"n": len(pairs), "of": len(movers), "ppg_move": round(mean[0], 1), "ppg_stay": round(mean[1], 1),
+          "mpg_move": round(mean[2], 1), "mpg_stay": round(mean[3], 1),
+          "ppg_stay_before": round(mean[6], 1), "mpg_stay_before": round(mean[7], 1),
+          "more_move": round(100 * mean[4]), "more_stay": round(100 * mean[5])}
+print("moved vs. stayed:", stayed)
+
+extra = {"upset_model": upset_model, "mid_major": mid_major, "stayed": stayed, "built_bought": built_bought, "guess": {"up": int(up), "n": int(n)}, "sankey": sankey, "teams": teams, "moves": moves,
          "n": {"upset_games": upset_n, "rated_teams": team_n, "attendance_games": att_n}}
 js = "// Built by build_extra.py from the challenge dataset. Do not edit by hand.\nconst EXTRA = " + json.dumps(extra, separators=(",", ":")) + ";\n"
 (here / "data_extra.js").write_text(js)

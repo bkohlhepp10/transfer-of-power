@@ -24,7 +24,7 @@ data.js + data_extra.js -> index.html + style.css + app.js + extras.js + dashboa
 | `dashboard.js` | The linked school dashboard (stat strip, transfer web, in/out flow), clickable conferences in the hero diagram, Keys to the game, viewing options (patterns, larger text, reduce motion) and keyboard help (`?`) |
 | `data/*.csv` | Tables exported by Step 11 of the notebook |
 | `build_data.py` | Turns the CSVs into `data.js` |
-| `build_extra.py` | Reads the notebook's database, fits the upset model, measures built vs. bought minutes, and writes `data_extra.js` |
+| `build_extra.py` | Reads the notebook's database, fits the upset model, measures built vs. bought minutes, tests what losing a player costs a mid-major, compares movers with similar players who stayed, and writes `data_extra.js` |
 | `fonts/` | Archivo (title), Barlow, Barlow Condensed and Permanent Marker (SIL Open Font License), hosted with the site |
 | `thumbnail.png` | 1200 × 675 preview image for the submission and social sharing |
 | `DESCRIPTION.md` | The 250-word submission description |

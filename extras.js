@@ -172,8 +172,8 @@ function wireGuess() {
   btn.addEventListener("click", () => {
     const g = +input.value;
     const diff = g - real;
-    const verdict = Math.abs(diff) <= 5 ? "Spot on." : diff > 0 ? `You guessed ${diff} points too high. Most people do.` : `You guessed ${-diff} points too low.`;
-    result.innerHTML = `<b>${real}%</b>. Only ${up} of ${n} players who moved up from 2023 to 2026 scored more at the major program. ${verdict}`;
+    const verdict = Math.abs(diff) <= 5 ? "Spot on." : diff > 0 ? `You guessed ${diff} points too high.` : `You guessed ${-diff} points too low.`;
+    result.innerHTML = `<b>${real}%</b>. Only ${up} of ${n} players who moved up from 2023 to 2026 scored more at the major program. Among similar players who stayed, <b>${EXTRA.stayed.more_stay}%</b> did. ${verdict}`;
     document.getElementById("guess").classList.add("revealed");
     btn.disabled = true;
     input.disabled = true;
@@ -200,21 +200,25 @@ function drawStars() {
   const m = typeof twistMeasure === "string" ? twistMeasure : "ppg";
   const before = after[`${m}_before_move`], now = after[`${m}_after_move`];
   const unit = m === "ppg" ? "points" : "minutes";
-  const Rmax = 70, R1 = Rmax, R2 = Rmax * Math.sqrt(now / before);
+  const stay = EXTRA.stayed[`${m}_stay`];
   const ink = css("--ink"), ink2 = css("--ink-2");
-  svgEl("path", { d: starPath(110, 90, R1), fill: css("--mid"), class: "pm-mid" }, svg);
-  svgEl("path", { d: starPath(370, 90 + (R1 - R2) * 0.5, R2), fill: css("--major"), class: "pm-major" }, svg);
-  // Arrow between them
-  svgEl("path", { d: "M195 90 H280 M268 80 L282 90 L268 100", stroke: ink2, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, svg);
+  const R = v => 58 * Math.sqrt(v / before);   // star AREA matches the value
   const t = (x, y, txt, size, color, weight) => {
     const el = svgEl("text", { x, y, "text-anchor": "middle", "font-size": size, fill: color, "font-weight": weight || 400 }, svg);
     el.textContent = txt;
   };
-  t(110, 190, `${before.toFixed(1)} ${unit}`, 20, ink, 700);
-  t(110, 212, "at the mid-major", 14, ink2);
-  t(370, 190, `${now.toFixed(1)} ${unit}`, 20, ink, 700);
-  t(370, 212, "at the major program", 14, ink2);
-  svg.setAttribute("aria-label", `Two stars sized by ${unit} per game: ${before.toFixed(1)} at the mid-major, ${now.toFixed(1)} after moving to a major program (2023–26 movers).`);
+  const star = (cx, cy, v, color, cls, label) => {
+    svgEl("path", { d: starPath(cx, cy, R(v)), fill: css(color), class: cls }, svg);
+    t(cx, cy + 78, `${v.toFixed(1)} ${unit}`, 20, ink, 700);
+    t(cx, cy + 99, label, isNarrow() ? 17 : 14, ink2);   // stays 12px+ on phones
+  };
+  star(95, 150, before, "--mid", "pm-mid", "at the mid-major");
+  star(375, 64, stay, "--mid", "pm-mid", "similar players who stayed");
+  star(375, 246, now, "--major", "pm-major", "players who moved up");
+  const arrow = { stroke: ink2, "stroke-width": 3, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
+  svgEl("path", { d: "M175 132 L268 88 M254 85 L268 88 L262 101", ...arrow }, svg);
+  svgEl("path", { d: "M175 172 L268 216 M262 203 L268 216 L254 219", ...arrow }, svg);
+  svg.setAttribute("aria-label", `Three stars sized by ${unit} per game, 2023–26: ${before.toFixed(1)} at the mid-major before the move. The next season, ${now.toFixed(1)} for the players who moved up and ${stay.toFixed(1)} for similar players who stayed.`);
 }
 
 // ---------- Small helpers for colors ----------
@@ -418,7 +422,8 @@ const TABLES = {
     Object.keys(EXTRA.built_bought).map(Number).sort().map(y => { const m = EXTRA.built_bought[y].major;
       return [seasonLabel(y), m[1] + "%", (m[0] - m[1]).toFixed(1) + "%", (100 - m[0]).toFixed(1) + "%"]; })],
   "stars-svg": () => [["Era", "Players", "Points before", "Points after", "Minutes before", "Minutes after"],
-    DATA.twist.map(r => [r.era.startsWith("before") ? "2019–22" : "2023–26", r.players, r.ppg_before_move, r.ppg_after_move, r.mpg_before_move, r.mpg_after_move])],
+    [...DATA.twist.map(r => [(r.era.startsWith("before") ? "2019–22" : "2023–26") + " movers", r.players, r.ppg_before_move, r.ppg_after_move, r.mpg_before_move, r.mpg_after_move]),
+     ["2023–26 similar stayers", "matched to " + EXTRA.stayed.n, EXTRA.stayed.ppg_stay_before, EXTRA.stayed.ppg_stay, EXTRA.stayed.mpg_stay_before, EXTRA.stayed.mpg_stay]]],
   "chart-attendance": () => [["Season", "Major median", "Mid-major median", "Games (major / mid-major)"],
     DATA.attendance.map(r => [seasonLabel(r.season), fmt(Math.round(r.major_median)), fmt(Math.round(r.midmajor_median)),
       EXTRA.n.attendance_games[r.season].map(fmt).join(" / ")])],

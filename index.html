@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/archivo-expanded-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261221b">
+<link rel="stylesheet" href="style.css?v=20261221c">
 </head>
 <body>
 
@@ -162,7 +162,7 @@
       <h2>Four rule changes in five years</h2>
       <p>Together they turned college basketball into a free market for players.</p>
     </div>
-    <svg class="play" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+    <svg class="play" viewBox="0 0 300 208" aria-hidden="true" focusable="false">
       <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arrowtip" d="M1 1 L9 5 L1 9"/></marker></defs>
       <g fill="none" stroke-linecap="round" stroke-width="4">
         <circle class="o" cx="38" cy="160" r="15"/><circle class="o" cx="78" cy="118" r="15"/><circle class="o" cx="104" cy="168" r="15"/>
@@ -171,7 +171,7 @@
         <path class="route" d="M92 110 C 140 96 196 84 244 78" stroke-dasharray="2 11" marker-end="url(#arrowhead)"/>
         <path class="route" d="M118 160 C 150 152 176 136 198 122" stroke-dasharray="2 11" marker-end="url(#arrowhead)"/>
       </g>
-      <text class="lbl" x="10" y="188">mid-majors</text><text class="lbl" x="214" y="14">majors</text>
+      <text class="lbl" x="4" y="203">mid-majors</text><text class="lbl" x="214" y="14">majors</text>
     </svg>
   </div>
     <ol class="timeline">
@@ -252,7 +252,7 @@
 <section class="chapter wrap" id="ch5">
   <p class="ch-num">Act 3 · Everyone else pays</p>
   <h2>The stars who move up play a smaller role</h2>
-  <p>Players who move up were usually the star at their old school. At the major program they score about half as much and play 8 fewer minutes. That was true before NIL too; what changed is how many make the move: <b>106</b> in 2019–22, <b>336</b> in 2023–26.</p>
+  <p>Players who move up were usually the star at their old school. At the major program they score about half as much and play 8 fewer minutes. <b>Similar players who stayed</b> kept scoring as before. That was true before NIL too; what changed is how many make the move: <b>106</b> in 2019–22, <b>336</b> in 2023–26.</p>
   <div class="guess" id="guess">
     <label for="guess-input"><b>Guess first:</b> of the mid-major players who moved up to a major conference from 2023 to 2026, what share scored <i>more</i> at their new school?</label>
     <div class="guess-row">
@@ -267,9 +267,9 @@
     <button class="toggle" data-twist="mpg" aria-pressed="false">Minutes per game</button>
   </div>
   <figure class="chart-card">
-    <svg id="stars-svg" class="stars" viewBox="0 0 480 222" role="img" aria-label="Two stars sized by points per game."></svg>
+    <svg id="stars-svg" class="stars" viewBox="0 0 480 350" role="img" aria-label="Three stars sized by points per game."></svg>
     
-    <figcaption>Average for rotation players who moved from a mid-major to a major conference, in their last season before the move and their first season after (2023–26). Star <i>area</i> matches the averages. The data table also shows 2019–22, when the drop was about the same.</figcaption>
+    <figcaption>Average for rotation players who moved from a mid-major to a major conference, in their last season before the move and their first season after (2023–26). Star <i>area</i> matches the averages. “Similar players” stayed at their mid-major that same season and had about the same points and minutes; 315 of the 336 movers had a match. Players choose to move, so this is a comparison, not an experiment.</figcaption>
   </figure>
 </section>
 
@@ -293,7 +293,7 @@
   <h2>So who wins?</h2>
   <p><b>The major programs.</b> They recruit mid-major players after those players have proven themselves, pull further ahead, and lose to mid-majors less often. <b>Not most of the players who move up:</b> they trade a starring role for a smaller one. <b>And not the mid-majors:</b> one that loses a player to a major falls about 2.4 points the next season.</p>
   <p class="note">This shows timing, not proof of cause: the extra COVID eligibility year and conference realignment happened in the same years.</p>
-  <p class="question">In 2026 the NCAA shortened the transfer window and started an eligibility clock. Will that slow the talent moving up, or is the gap already locked in?</p>
+  <p class="question">In 2026 the NCAA shortened the transfer window and tightened its eligibility clock. Will that slow the talent moving up, or is the gap already locked in?</p>
 </section>
 
 <section class="wrap how" id="how">
@@ -312,7 +312,8 @@
   </details>
   <details id="how-mid">
     <summary>Do mid-majors really get weaker when they lose a player?</summary>
-    <p>For every mid-major team, I compared its rating change from one season to the next when at least one rotation player left for a major conference with teams that lost no one up. A regression accounts for the team's rating the season before (strong teams tend to slip back anyway), how many other transfers it lost, and the season. From 2023 to 2026, losing a player up meant −2.4 points (95% range −3.4 to −1.4, across 1,117 team-seasons). From 2019 to 2022 it was −0.5 (range −2.1 to +1.1), and the change between eras is unlikely to be chance (p = 0.03). Two checks make it harder to explain away. Accounting also for each team's rating two seasons earlier, so teams already on the way down don't drive the result, the cost since 2023 is about −2.6 points (range −3.6 to −1.6). And losing a player to a major costs more than losing one to another mid-major (about −2.4 vs. −1.1 points), so it isn't only that losing any player hurts. It still can't rule out other causes that come with losing a star, such as a coaching change.</p>
+    <p>For every mid-major team, I compared its rating change from one season to the next when at least one rotation player left for a major conference with teams that lost no one up. A regression accounts for the team's rating the season before (strong teams tend to slip back anyway), how many other transfers it lost, and the season. From 2023 to 2026, losing a player up meant −2.4 points (95% range −3.4 to −1.4, across 1,117 team-seasons). From 2019 to 2022 it was −0.5 (range −2.1 to +1.1), and the change between eras is unlikely to be chance (p = 0.03). The cost holds when I also account for each team's rating two seasons earlier, since these teams had been slipping a little more than others (−2.6 points), and when I compare each team only with itself in other years (−2.2).</p>
+    <p><b>What drives it is lost scoring.</b> Comparing teams that brought back the same share of their points, the extra cost of losing a player to a major shrinks to −0.9 (range −1.8 to +0.1), which could be chance. So most of the damage seems to come from how much these players produced, not from where they went. This can't rule out other causes that come with losing a star, such as a coaching change.</p>
   </details>
   <details>
     <summary>Does the definition of “major” matter?</summary>
@@ -349,15 +350,14 @@
       <li><b>Statistics:</b> two-proportion z-test (statsmodels) for the change in upset rate: z = 4.56, p ≈ 0.000005.</li>
       <li><b>Upset model:</b> logistic regression (statsmodels) of mid-major wins on the rating gap and home court, fitted on 2017–22 games and applied to 2023–26. Adding an era term gives +0.16 (p = 0.09): no sign that mid-majors got worse at the same gap.</li>
       <li><b>Built vs. bought:</b> a player counts as a transfer when their first team in the data (from 2015–16) was a different school.</li>
-      <li><b>Code:</b> every number on this page comes from the notebook in the <a href="https://github.com/bkohlhepp10/transfer-of-power">transfer-of-power GitHub repository</a> (<a href="https://github.com/bkohlhepp10/transfer-of-power/blob/main/talent_drain_v2.ipynb">open the notebook</a>).</li>
+      <li><b>Code:</b> the notebook and <code>build_extra.py</code> produce the numbers on this page. Both are in the <a href="https://github.com/bkohlhepp10/transfer-of-power">transfer-of-power GitHub repository</a> (<a href="https://github.com/bkohlhepp10/transfer-of-power/blob/main/talent_drain_v2.ipynb">open the notebook</a>).</li>
     </ul>
   </details>
   <details>
     <summary>Caveats</summary>
     <ul>
       <li>This shows timing, not proof of cause. Other changes happened in the same years, including the extra COVID eligibility year and conference realignment.</li>
-      <li>Transfers are inferred from box scores. Players who transferred and didn't reach 10 games or 10 minutes a game are not counted.</li>
-      <li>Attendance is as reported in box scores and is missing for some games.</li>
+      <li>Transfers are inferred from box scores. A transfer counts if the player reached 10 games and 10 minutes a game at the old school, however little they played at the new one.</li>
     </ul>
   </details>
   <details>
@@ -383,10 +383,10 @@
 </footer>
 
 <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
-<script defer src="data.js?v=20261221b"></script>
-<script defer src="data_extra.js?v=20261221b"></script>
-<script defer src="app.js?v=20261221b"></script>
-<script defer src="extras.js?v=20261221b"></script>
-<script defer src="dashboard.js?v=20261221b"></script>
+<script defer src="data.js?v=20261221c"></script>
+<script defer src="data_extra.js?v=20261221c"></script>
+<script defer src="app.js?v=20261221c"></script>
+<script defer src="extras.js?v=20261221c"></script>
+<script defer src="dashboard.js?v=20261221c"></script>
 </body>
 </html>
