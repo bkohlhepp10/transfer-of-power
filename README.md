@@ -26,7 +26,6 @@ data.js + data_extra.js -> index.html + style.css + app.js + extras.js + dashboa
 | `build_data.py` | Turns the CSVs into `data.js` |
 | `build_extra.py` | Reads the notebook's database, fits the upset model, measures built vs. bought minutes, tests what losing a player costs a mid-major, compares movers with similar players who stayed, and writes `data_extra.js` |
 | `fonts/` | Archivo (title), Barlow, Barlow Condensed and Permanent Marker (SIL Open Font License), hosted with the site |
-| `thumbnail.png` | 1200 × 675 preview image for the submission and social sharing |
 | `DESCRIPTION.md` | The 250-word submission description |
 | `SOURCES.md` | Every data, method and policy source |
 
